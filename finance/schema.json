@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Normalized payment transaction",
+  "type": "object",
+  "required": ["source", "message_id", "date", "direction", "amount", "counterparty"],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": ["venmo", "cashapp"],
+      "description": "Originating payment app."
+    },
+    "message_id": {
+      "type": "string",
+      "description": "Gmail message id; used as the dedup key with source."
+    },
+    "date": {
+      "type": ["string", "null"],
+      "description": "Transaction date, YYYY-MM-DD."
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["in", "out"],
+      "description": "'in' = money received, 'out' = money sent."
+    },
+    "amount": {
+      "type": "number",
+      "description": "Positive dollar amount; direction carries the sign."
+    },
+    "counterparty": {
+      "type": "string",
+      "description": "The other party in the payment."
+    },
+    "note": {
+      "type": ["string", "null"],
+      "description": "Payment note / memo, if present."
+    },
+    "transaction_id": {
+      "type": ["string", "null"],
+      "description": "App-native transaction identifier."
+    },
+    "raw_subject": {
+      "type": "string",
+      "description": "Original email subject, kept for auditing."
+    }
+  }
+}
